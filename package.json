@@ -1,0 +1,40 @@
+{
+  "name": "open-sourcicus",
+  "version": "0.1.0",
+  "description": "Shape, pose and animate rigged 3D models, in the browser or from code.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://cocktail-ware.github.io/open-sourcicus/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cocktail-ware/open-sourcicus.git"
+  },
+  "bugs": "https://github.com/cocktail-ware/open-sourcicus/issues",
+  "exports": {
+    ".": "./src/index.js",
+    "./node": "./src/node.js",
+    "./models/*": "./models/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "models",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "gltf",
+    "glb",
+    "animation",
+    "rig",
+    "gamedev",
+    "character",
+    "keyframes",
+    "gif"
+  ]
+}
