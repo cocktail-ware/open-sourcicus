@@ -1,0 +1,5 @@
+[
+  { "name": "man", "label": "Man", "file": "man.glb", "about": "1.73 m, 57 bones, ten shape sliders" },
+  { "name": "woman", "label": "Woman", "file": "woman.glb", "about": "1.59 m, 57 bones, ten shape sliders" },
+  { "name": "dog", "label": "Dog", "file": "dog.glb", "about": "Four legs, 33 bones, built from a recipe" }
+]
