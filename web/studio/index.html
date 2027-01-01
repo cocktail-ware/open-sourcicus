@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio | Open Sourcicus</title>
+<meta name="description" content="Shape, pose and animate rigged 3D models in the browser, and export them as GLB, GIF, sprite sheets or data.">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../src/base.css">
+<link rel="stylesheet" href="../src/studio/studio.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html"><img src="../icon.svg" alt="" width="24" height="24">Open Sourcicus</a>
+  <span id="model-name" class="model-name"></span>
+  <div class="push group">
+    <button id="undo" class="icon" title="Undo (Ctrl+Z)" aria-label="Undo"><svg><use href="#i-undo"/></svg></button>
+    <button id="redo" class="icon" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg><use href="#i-redo"/></svg></button>
+  </div>
+  <a class="button quiet wide-only" href="../docs/index.html" target="_blank">Guide</a>
+  <button id="open" class="button">Open a file</button>
+  <button id="export" class="button main">Export</button>
+  <input id="file" type="file" hidden accept=".glb,.gltf,.vrm,.fbx,.json" multiple>
+</header>
+
+<aside class="panel left" aria-label="Library">
+  <section><h2>Models</h2><div id="models" class="cards"></div><button id="own" class="drop">Open your own<span>.glb, .gltf, .vrm or .fbx with a skeleton</span></button></section>
+  <section id="moves-box"><h2>Moves</h2><p class="hint">Each becomes a new clip, fitted to this body.</p><div id="moves" class="list"></div></section>
+  <section id="poses-box"><h2>Poses</h2><p class="hint">Sets the whole body at the playhead.</p><div id="poses" class="chips"></div></section>
+</aside>
+
+<main class="stage" id="stage">
+  <canvas id="view" aria-label="The model. Drag to turn, scroll to zoom, click a joint to select it."></canvas>
+  <canvas id="bones" aria-hidden="true"></canvas>
+  <div class="float top-left segment" role="group" aria-label="Handle">
+    <button data-tool="turn" title="Turn the selected joint (R)">Turn</button>
+    <button data-tool="move" title="Move hands, feet or hips; the limb follows (G)">Move</button>
+  </div>
+  <div class="float top-right group">
+    <div class="segment" role="group" aria-label="View"><button data-view="front">Front</button><button data-view="side">Side</button><button data-view="back">Back</button><button data-view="fit" title="Show the whole model (F)">Fit</button></div>
+    <details class="menu"><summary class="button">Show</summary><div>
+      <label><input type="checkbox" id="show-bones" checked> Skeleton</label>
+      <label><input type="checkbox" id="show-fingers"> Finger joints</label>
+      <label><input type="checkbox" id="show-floor" checked> Floor</label>
+      <label><input type="checkbox" id="show-wire"> Wireframe</label>
+      <label><input type="checkbox" id="show-guide"> Colour left and right</label>
+    </div></details>
+  </div>
+  <div id="tip" class="tip" hidden></div>
+  <div id="note" class="note" role="status" hidden></div>
+  <div id="loading" class="loading">Loading the model</div>
+</main>
+
+<aside class="panel right" aria-label="Settings">
+  <div class="tabs" role="tablist"><button role="tab" id="tab-pose" aria-controls="pane-pose">Pose</button><button role="tab" id="tab-build" aria-controls="pane-build">Build</button></div>
+  <div id="pane-pose" role="tabpanel" aria-labelledby="tab-pose">
+    <section><label class="field"><span>Joint</span><select id="joint"></select></label><div id="angles" class="sliders"></div>
+      <div class="buttons"><button id="joint-reset" class="button">Reset joint</button><button id="joint-mirror" class="button">Copy to other side</button></div></section>
+    <section id="hands-box"><h2>Grip</h2><div id="grips" class="sliders"></div></section>
+    <section><h2>Whole body</h2><div class="buttons"><button id="pose-copy" class="button">Copy pose</button><button id="pose-paste" class="button">Paste pose</button><button id="pose-flip" class="button">Swap left and right</button><button id="pose-floor" class="button">Stand on floor</button><button id="pose-rest" class="button">Back to rest</button></div>
+      <label class="check"><input type="checkbox" id="plant" checked> Keep the feet in place when the hips move</label></section>
+  </div>
+  <div id="pane-build" role="tabpanel" aria-labelledby="tab-build" hidden>
+    <section id="shapes-box"><h2>Shape</h2><div id="shapes" class="sliders"></div></section>
+    <section><h2>Proportions</h2><div id="proportions" class="sliders"></div></section>
+    <section><h2 id="one-title">Selected bone</h2><div id="one" class="sliders"></div><label class="check"><input type="checkbox" id="both" checked> Same on the other side</label></section>
+    <section id="names-box"><h2>Which bone is which</h2><p class="hint" id="names-hint"></p><div id="names" class="names"></div></section>
+    <section><button id="build-reset" class="button">Reset the build</button></section>
+  </div>
+</aside>
+
+<section class="timeline" aria-label="Timeline">
+  <div class="bar">
+    <div class="group"><select id="clip" aria-label="Clip"></select>
+      <details class="menu up"><summary class="button icon" aria-label="Clip actions" title="Clip actions"><svg><use href="#i-more"/></svg></summary><div>
+        <button id="clip-new">New clip</button><button id="clip-copy">Duplicate</button><button id="clip-rename">Rename</button><button id="clip-mirror">Mirror left and right</button><button id="clip-simplify">Reduce keys</button><button id="clip-delete">Delete clip</button></div></details></div>
+    <div class="group transport">
+      <button id="first" class="icon" title="Start (Home)" aria-label="Go to start"><svg><use href="#i-first"/></svg></button>
+      <button id="prev" class="icon" title="Previous key (Up)" aria-label="Previous key"><svg><use href="#i-prev"/></svg></button>
+      <button id="play" class="icon play" title="Play (Space)" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+      <button id="next" class="icon" title="Next key (Down)" aria-label="Next key"><svg><use href="#i-next"/></svg></button>
+      <button id="loop" class="icon" title="Loop" aria-label="Loop"><svg><use href="#i-loop"/></svg></button></div>
+    <label class="mini">Time<input id="time" type="number" min="0" step="0.01"></label>
+    <label class="mini">Length<input id="duration" type="number" min="0.1" max="600" step="0.1"></label>
+    <label class="mini">Speed<select id="speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+    <label class="mini">Snap<select id="snap"><option value="0">Off</option><option value="12">12 fps</option><option value="24">24 fps</option><option value="30" selected>30 fps</option><option value="60">60 fps</option></select></label>
+    <div class="group push">
+      <label class="mini" id="ease-box">Ease<select id="ease"></select></label>
+      <button id="key-delete" class="button" title="Delete">Delete key</button>
+      <label class="check auto" title="Changes to the pose are keyed at the playhead at once"><input type="checkbox" id="auto" checked> Auto key</label>
+      <button id="key-add" class="button key" title="Key the whole pose here (K)"><svg><use href="#i-key"/></svg>Key pose</button>
+    </div>
+  </div>
+  <div class="tracks" id="tracks" tabindex="0" aria-label="Keys"></div>
+</section>
+
+<dialog id="export-box" aria-labelledby="export-title"></dialog>
+<div id="dropping" hidden><p>Drop a model, a clip or a project</p></div>
+
+<svg hidden>
+  <symbol id="i-undo" viewBox="0 0 20 20"><path d="M7 4 3.5 7.5 7 11M4 7.5h8a4 4 0 0 1 0 8H8"/></symbol><symbol id="i-redo" viewBox="0 0 20 20"><path d="M13 4l3.500 3.500L13 11M16 7.500H8a4 4 0 0 0 0 8h4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 20 20"><path class="f" d="M6 3.500v13l10.500-6.500z"/></symbol><symbol id="i-pause" viewBox="0 0 20 20"><path class="f" d="M5 4h3.500v12H5zM11.500 4H15v12h-3.500z"/></symbol>
+  <symbol id="i-first" viewBox="0 0 20 20"><path class="f" d="M4 4h2v12H4zM16 4v12L7 10z"/></symbol><symbol id="i-prev" viewBox="0 0 20 20"><path d="M12.500 4.500 7 10l5.500 5.500"/></symbol><symbol id="i-next" viewBox="0 0 20 20"><path d="M7.500 4.500 13 10l-5.500 5.500"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 20 20"><path d="M14 2.500 16.500 5 14 7.500M16 5H7a4 4 0 0 0-4 4v1M6 17.500 3.500 15 6 12.500M4 15h9a4 4 0 0 0 4-4v-1"/></symbol>
+  <symbol id="i-key" viewBox="0 0 20 20"><path class="f" d="M10 3l7 7-7 7-7-7z"/></symbol><symbol id="i-more" viewBox="0 0 20 20"><path class="f" d="M3 8.500h3v3H3zM8.500 8.500h3v3h-3zM14 8.500h3v3h-3z"/></symbol><symbol id="i-open" viewBox="0 0 20 20"><path d="M7.500 4.500 13 10l-5.500 5.500"/></symbol>
+</svg>
+<script type="module" src="../src/studio/main.js"></script>
+</body>
+</html>

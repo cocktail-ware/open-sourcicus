@@ -1,0 +1,22 @@
+@import '@fontsource-variable/instrument-sans';
+/* Blue is the left of a body and orange its right, here as in the tool's own pictures. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#e4e5e1, #1c1d1b); --panel: light-dark(#fafaf7, #272826); --sunk: light-dark(#efefeb, #1f201e); --line: light-dark(#d3d4ce, #3b3d39);
+  --ink: light-dark(#1d1f1c, #ecede8); --dim: light-dark(#5d615a, #a5a9a0); --blue: light-dark(#1f5fd6, #78a8ff); --on-blue: light-dark(#fff, #10203f); --orange: light-dark(#c8500f, #ff9a5c); --tint: light-dark(#dfe8fb, #2b3852);
+  --font: 'Instrument Sans Variable', system-ui, sans-serif; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; --r: 6px;
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+button, summary, select, label:has(input) { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 6px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); color: var(--ink); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.button:hover { border-color: var(--dim); }
+.button.main { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+.button.main:hover { filter: brightness(1.08); }
+.button.quiet { background: none; border-color: transparent; }
+.button:disabled, .icon:disabled { opacity: .4; cursor: default; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: inherit; font-weight: 650; font-size: 16px; text-decoration: none; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

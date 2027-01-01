@@ -30,7 +30,11 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test test/*.test.js"
+    "dev": "node scripts/docs.js && vite",
+    "build": "node scripts/docs.js && vite build",
+    "preview": "vite preview",
+    "test": "node --test test/*.test.js",
+    "test:web": "node test/web.js"
   },
   "keywords": [
     "gltf",
@@ -44,5 +48,12 @@
   ],
   "dependencies": {
     "gifenc": "^1.0.3"
+  },
+  "devDependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.1",
+    "marked": "^18.4.5",
+    "playwright": "^1.64.1",
+    "three": "^0.188.0",
+    "vite": "^8.4.6"
   }
 }
