@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Sourcicus: animate rigged 3D models in your browser</title>
+<meta name="description" content="A free, open source studio for shaping, posing and animating rigged 3D models, with a command line and a JavaScript package that do the same from code.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="src/base.css">
+<link rel="stylesheet" href="src/site.css">
+</head>
+<body>
+<header class="site"><a class="brand" href="index.html"><img src="icon.svg" alt="" width="26" height="26">Open Sourcicus</a><nav><a href="docs/index.html">Guide</a><a href="docs/cli.html">Command line</a><a href="docs/new-models.html">New models</a><a href="https://github.com/cocktail-ware/open-sourcicus">GitHub</a></nav><a class="button main" href="studio/index.html">Open the studio</a></header>
+<main>
+<section class="hero">
+  <h1>Animate any rigged 3D model in your browser</h1>
+  <p>Shape a body, set keyframes on a timeline, and take the result to your game as a model, a GIF, a sprite sheet or data. Free and open source. Your files stay on your computer.</p>
+  <div class="go"><a class="button main big" href="studio/index.html">Open the studio</a><a class="button big" href="docs/index.html">Read the guide</a></div>
+  <img class="leap" src="pictures/leap.png" width="2400" height="581" alt="One jump in ten moments, from standing to landing. The left limbs are blue, the right ones orange.">
+</section>
+
+<section class="wide three">
+  <div><h2>Use your own model</h2><p>Open a .glb, .gltf, .vrm or .fbx that has a skeleton. Characters from Mixamo, Blender, Unreal, VRoid and others are recognised, so the ready-made moves fit them. Anything else with bones can be animated joint by joint.</p></div>
+  <div><h2>Change the body</h2><p>Longer legs, a bigger head, thicker arms, a joint that sits a little higher. Skin and skeleton change together, on your models as well as on ours.</p></div>
+  <div><h2>Set keys, not frames</h2><p>Turn a joint or pull a hand, and a key appears at the playhead. Choose how it moves from one key to the next: flowing, gentle, sudden or held.</p></div>
+</section>
+
+<section class="band moves"><div><h2>Nine moves to start from</h2><p>Idle, walk, run, jump, wave, slash, swipe, cast and defeat. They are written as places for the feet and hands, so they adapt to long legs and short arms. Each one turns into ordinary keys you can edit.</p></div>
+  <div class="films"><figure><img src="pictures/walk.gif" width="240" height="280" alt="The man walking"><figcaption>Walk</figcaption></figure><figure><img src="pictures/run.gif" width="240" height="280" alt="The man running"><figcaption>Run</figcaption></figure><figure><img src="pictures/slash.gif" width="240" height="280" alt="The woman cutting with a sword hand"><figcaption>Slash</figcaption></figure><figure><img src="pictures/wave.gif" width="240" height="280" alt="The woman waving"><figcaption>Wave</figcaption></figure></div></section>
+
+<section class="wide split">
+  <div><h2>The same tools from code</h2><p>The command line poses, animates and renders a model without a browser or a graphics card, so a script or a coding agent can make an animation, look at it and correct it.</p><p><a href="docs/cli.html">Command line</a>, <a href="docs/code.html">JavaScript</a>, <a href="docs/agents.html">notes for agents</a></p></div>
+  <pre tabindex="0"><code># in a copy of the repository, with your hero.glb
+npx sourcicus animate hero.glb --move walk -o hero-walk.glb
+
+# look at it: six moments side by side
+npx sourcicus render hero.glb --move walk --frames 6 --guide -o look.png
+
+# describe your own move by where the hands and feet go
+npx sourcicus render man --move examples/bow.move.json -o bow.gif</code></pre>
+</section>
+
+<section class="wide bodies"><div><h2>Bodies that are free to use</h2><p>The man, the woman and the dog are in the public domain (CC0), for any game, without credit. The guide shows how to make another person from a short recipe, or an animal from a list of joints.</p><p><a href="docs/new-models.html">How to make a new model</a></p></div><img src="pictures/man.png" width="240" height="300" alt="The man"><img src="pictures/woman.png" width="240" height="300" alt="The woman"><img src="pictures/dog.png" width="240" height="300" alt="The dog"></section>
+</main>
+<footer class="site"><p>Code under the MIT licence, models under CC0. The people are built on data from MakeHuman.</p><a href="studio/index.html">Studio</a><a href="docs/index.html">Guide</a><a href="https://github.com/cocktail-ware/open-sourcicus">GitHub</a></footer>
+</body>
+</html>
