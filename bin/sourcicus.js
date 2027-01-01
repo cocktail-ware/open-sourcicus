@@ -106,7 +106,7 @@ const commands = {
 };
 
 try {
-  const { values: o, positionals: [name, file, ...more] } = parseArgs({ options, allowPositionals: true });
+  const { values: o, positionals: [name, file, ...more] } = parseArgs({ args: process.argv.slice(2).join('\0').replace(/(--\w+)\0(-[\d.])/g, '$1=$2').split('\0').filter(Boolean), options, allowPositionals: true })      /* --turn -65 is an angle, not another option */;
   if (o.help || !name) console.log(HELP);
   else {
     const run = commands[name]; if (!run) throw new Error(`There is no command "${name}". Try: ${Object.keys(commands).join(', ')}.`);

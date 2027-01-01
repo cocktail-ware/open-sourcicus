@@ -18,7 +18,7 @@ test('the command line animates, bakes, renders and explains mistakes', () => {
   try {
     run('animate', 'man', '--move', 'walk', '--move', 'idle', '-o', `${dir}/m.glb`); assert.deepEqual(Model.read(fs.readFileSync(`${dir}/m.glb`)).clips().map(c => c.name), ['Walk', 'Idle']);
     run('bake', 'man', '--move', 'wave', '-o', `${dir}/w.json`); assert.equal(readClip(JSON.parse(fs.readFileSync(`${dir}/w.json`, 'utf8'))).name, 'Wave');
-    run('render', 'dog', '--size', '40x40', '-o', `${dir}/d.png`); assert.ok(fs.statSync(`${dir}/d.png`).size > 100); assert.match(run('moves'), /walk/);
+    run('render', 'dog', '--turn', '-65', '--size', '40x40', '-o', `${dir}/d.png`); assert.ok(fs.statSync(`${dir}/d.png`).size > 100); assert.match(run('moves'), /walk/);
     assert.throws(() => run('animate', 'nobody', '--move', 'walk', '-o', `${dir}/x.glb`), e => /no file "nobody"/.test(e.stderr));
   } finally { fs.rmSync(dir, { recursive: true }); }
 });
