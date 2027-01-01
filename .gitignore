@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.test-output/
+web/docs/
+vendor/
+pipeline/out/
+types/
+*.blend1
+__pycache__/
+*.tgz
+out/
+web/public/pictures/
