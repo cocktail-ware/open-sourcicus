@@ -19,6 +19,11 @@ const exporting = async (kind, fill = async () => {}) => { await page.click('#ex
 const ready = () => page.waitForFunction(() => window.studio?.view.model && document.getElementById('loading').hidden);
 const load = async f => { await page.setInputFiles('#file', f); await page.waitForTimeout(200); await ready(); };
 try {
+  await step('on a slow connection the controls wait for the model', async () => {
+    let go; const slow = new Promise(r => { go = r; }); await page.route('**/*.glb', async r => { await slow; await r.continue(); }); await page.goto(`${base}studio/index.html`); await page.waitForSelector('#moves button');
+    await page.click('#moves button:has-text("Slash")', { force: true }); await page.keyboard.press('k'); await page.keyboard.press('Space'); await pic('waiting'); assert.equal(await page.locator('#moves-box').evaluate(e => e.inert), true); assert.ok(await page.isVisible('#loading'));
+    go(); await ready(); await page.unroute('**/*.glb'); assert.equal(await page.locator('#moves-box').evaluate(e => e.inert), false); await page.click('#moves button:has-text("Slash")'); await page.waitForFunction(() => studio.S.clip.name === 'Slash'); await page.evaluate(() => localStorage.clear());
+  });
   await step('the studio opens with a body and a walk', async () => { await page.goto(`${base}studio/index.html`); await ready(); assert.equal(await page.inputValue('#clip >> nth=0'), '0'); assert.ok(await keys() > 100); await pic('studio'); });
   await step('a slider keys the joint and undo takes it back', async () => {
     await page.click('.menu.up summary'); await page.click('#clip-new'); assert.equal(await keys(), 0); await page.selectOption('#joint', 'lowerarm_r'); const n = page.locator('#angles input[type=number]').first(); await n.fill('80'); await n.press('Enter'); await n.blur();

@@ -66,3 +66,5 @@ dialog { width: min(820px, calc(100vw - 32px)); max-height: calc(100vh - 48px); 
   .top { position: sticky; top: 0; z-index: 30; min-height: 56px; gap: 8px; padding: 0 12px; } .wide-only, .model-name, .brand { font-size: 0; } .wide-only, .model-name { display: none; } .stage { height: 62vh; flex: none; } .timeline { order: 1; grid-template-rows: auto 250px; flex: none; } .bar { gap: 8px 12px; } .mini:has(#snap), .mini:has(#speed), .auto { display: none; } .tracks { touch-action: pan-x pan-y; } .k { touch-action: none; } .right { order: 2; } .left { order: 3; } .panel { overflow: visible; }
   .top-right .button, .segment button { padding-inline: 9px; } .float.top-right { top: 56px; } .tracks { --names: 118px; } .ex { grid-template-columns: 1fr; } .push.group { flex-wrap: wrap; margin-left: 0; } .top .push.group { margin-left: auto; flex-wrap: nowrap; } .menu.up > div { max-width: 80vw; } select, input[type=number] { font-size: 16px; }
 }
+
+[inert] { opacity: .45; }
