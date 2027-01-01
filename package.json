@@ -23,7 +23,7 @@
     "src",
     "bin",
     "models",
-    "docs",
+    "docs/*.md",
     "examples"
   ],
   "engines": {

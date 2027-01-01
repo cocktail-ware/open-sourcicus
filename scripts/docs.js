@@ -2,10 +2,11 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { marked } from 'marked';
-const PAGES = [['index', 'The studio'], ['cli', 'Command line'], ['code', 'JavaScript'], ['goals', 'Writing moves'], ['clips', 'Clip files'], ['weapons', 'Weapons'], ['new-models', 'New models'], ['agents', 'For agents']];
+const PAGES = [['index', 'The studio'], ['cli', 'Command line'], ['code', 'JavaScript'], ['goals', 'Writing moves'], ['clips', 'Clip files'], ['weapons', 'Weapons'], ['sprites', '2D sprites'], ['new-models', 'New models'], ['agents', 'For agents']];
 const slug = t => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
 marked.use({ renderer: { heading(t) { const text = this.parser.parseInline(t.tokens); return `<h${t.depth} id="${slug(t.text)}">${text}</h${t.depth}>\n`; } } });
-fs.mkdirSync('web/docs', { recursive: true }); for (const f of fs.readdirSync('web/docs')) fs.rmSync(`web/docs/${f}`);
+fs.mkdirSync('web/docs', { recursive: true }); for (const f of fs.readdirSync('web/docs')) fs.rmSync(`web/docs/${f}`, { recursive: true });
+fs.cpSync('docs/sprites', 'web/docs/sprites', { recursive: true, filter: f => !f.endsWith('.json') });
 for (const [name, title] of PAGES) {
   const body = marked.parse(fs.readFileSync(`docs/${name}.md`, 'utf8')).replace(/href="([\w-]+)\.md(#[\w-]+)?"/g, 'href="$1.html$2"').replace(/<table>/g, '<div class="scroll" tabindex="0"><table>').replace(/<\/table>/g, '</table></div>').replace(/<pre>/g, '<pre tabindex="0">');
   fs.writeFileSync(`web/docs/${name}.html`, `<!DOCTYPE html>

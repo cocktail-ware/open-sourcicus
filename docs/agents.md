@@ -41,4 +41,4 @@ See [New models](new-models.md). Work from joints to masses to details, and look
 
 ## Painted sprites
 
-The renders are good poses for an image model to paint over. Give it one sheet per clip at the size it works best with, plain and with `--guide`, and ask it to keep every figure's place, size and pose. Then cut the painted sheet with the same grid.
+The renders are good poses for an image model to paint over. `examples/sprites.js` makes the grids and cuts the painting; [2D sprites](sprites.md) has the prompts, a sample and what to check.
