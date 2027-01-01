@@ -10,6 +10,9 @@
     "url": "git+https://github.com/cocktail-ware/open-sourcicus.git"
   },
   "bugs": "https://github.com/cocktail-ware/open-sourcicus/issues",
+  "bin": {
+    "sourcicus": "bin/sourcicus.js"
+  },
   "exports": {
     ".": "./src/index.js",
     "./node": "./src/node.js",
@@ -18,8 +21,10 @@
   },
   "files": [
     "src",
+    "bin",
     "models",
-    "docs"
+    "docs",
+    "examples"
   ],
   "engines": {
     "node": ">=20"
