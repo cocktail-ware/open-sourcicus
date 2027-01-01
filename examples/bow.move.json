@@ -1,0 +1,13 @@
+{
+  "name": "Bow",
+  "duration": 2,
+  "loop": false,
+  "keys": [
+    { "t": 0, "ease": "smooth", "goals": {} },
+    { "t": 0.7, "ease": "hold", "goals": { "pelvis": [0, -0.1, -0.03], "pelvis_turn": [0, 30, 0], "spine": [0, 38, 0], "head": [0, 60, 0],
+      "arm_r": { "hand": [-0.15, 0.55, -0.45], "elbow": [1, -0.3, 0] }, "arm_l": { "hand": [0.45, -0.35, -0.75] } } },
+    { "t": 1.2, "ease": "smooth" },
+    { "t": 2, "goals": { "pelvis": [0, 0, -0.02], "pelvis_turn": [0, 0, 0], "spine": [0, 0, 0], "head": [0, 0, 0],
+      "arm_r": { "hand": [0.2, 0.06, -0.94], "elbow": [0.5, -1, 0] }, "arm_l": { "hand": [0.2, 0.06, -0.94] } } }
+  ]
+}
