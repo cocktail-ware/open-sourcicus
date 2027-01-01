@@ -38,6 +38,7 @@ npx sourcicus animate your-model.glb --move run -o running.glb
 | [JavaScript](docs/code.md) | The package, and playing clips in Three.js |
 | [Writing moves](docs/goals.md) | Animate by saying where hands and feet go |
 | [Clip files](docs/clips.md) | The format, and what the angles mean |
+| [2D sprites](docs/sprites.md) | Turn an animation into painted sprites with an image tool: a sample and the workflow |
 | [New models](docs/new-models.md) | Make a person or an animal from a recipe |
 | [Weapons](docs/weapons.md) | Put a sword, a spear or anything else in a hand |
 | [For agents](docs/agents.md) | How a coding agent makes and checks an animation |
