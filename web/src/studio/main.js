@@ -48,7 +48,7 @@ function setAngles(id, v) { const before = posed(), after = { rotate: { [id]: v 
 async function useModel(model, { builtIn = null, clips, build, known = {} } = {}) {
   stop(); S.source = model; S.builtIn = builtIn; S.name = model.name; S.known = known; S.build = { ...plainBuild(), ...build }; S.draft = null; S.t = 0; S.joint = null;
   const own = clips ?? model.clips(); S.clips = own.length ? own : [newClip()]; S.clip = S.clips[0]; await view.load(model); S.model = shape(model, S.build); view.setModel(S.model);
-  S.joint = ['upperarm_r', 'head'].find(id => S.model.bones[id]) ?? S.model.ids[Math.min(1, S.model.ids.length - 1)] ?? null; refresh(); panels(); view.look('start'); past = [snap()]; future = []; marks(); keep(); $('loading').hidden = true;
+  S.joint = ['upperarm_r', 'head'].find(id => S.model.bones[id]) ?? S.model.ids[Math.min(1, S.model.ids.length - 1)] ?? null; refresh(); panels(); view.look('start'); past = [snap()]; future = []; marks(); keep(); rest(false); $('loading').hidden = true;
 }
 async function builtIn(name, more = {}) { $('loading').hidden = false; const r = await fetch(URLS[name]); if (!r.ok) throw new Error('The model could not be downloaded. Check the connection and try again.'); const model = Model.read(await r.arrayBuffer(), list.find(m => m.name === name).label); await useModel(model, { builtIn: name, clips: more.clips ?? (model.human ? ['walk', 'idle'].map(m => bake(shape(model, more.build), m)) : name === 'dog' ? [readClip(wag)] : undefined), build: more.build }); }
 async function readFile(file) {
@@ -165,6 +165,7 @@ line.addEventListener('seek', e => { stop(); seek(e.detail); }); line.addEventLi
 line.addEventListener('addkey', e => { stop(); S.t = e.detail.t; const p = whole(sample(S.clip, S.t)); for (const id of e.detail.ids) setKey(S.clip, id, 'rotate', S.t, p.rotate[id]); refresh(); commit(); });
 
 addEventListener('keydown', e => {
+  if (!S.model) return;
   const typing = e.target.matches('input:not([type=range]):not([type=checkbox]), select, textarea'); if (typing || $('export-box').open) return; const cmd = e.ctrlKey || e.metaKey, k = e.key.toLowerCase(), f = 1 / (line.fps || 30);
   const does = cmd ? { z: () => e.shiftKey ? redo() : undo(), y: redo, a: () => { line.picked = new Set(allKeys(S.clip).map(x => x.key)); line.draw(); picked(); },
     c: () => { const on = allKeys(S.clip).filter(x => line.picked.has(x.key)); if (!on.length) return; const t0 = Math.min(...on.map(x => x.key.t)); copied = on.map(x => ({ id: x.id, kind: x.kind, t: x.key.t - t0, v: [...x.key.v], ease: x.key.ease })); say(`${copied.length} keys copied.`); },
@@ -180,7 +181,9 @@ function frame(now) {
   if (S.playing && S.clip) { S.t += dt * S.speed; if (S.t > S.clip.duration) { if (S.clip.loop) S.t %= S.clip.duration; else { S.t = S.clip.duration; stop(); } } line.at(S.t); view.setPose(sample(S.clip, S.t)); $('time').value = S.t.toFixed(2); }
   view.draw();
 }
-tab('pose'); tools(); icon(); marks();
+/** Everything that works on a model rests until there is one. Opening a file and the built-in models stay usable, also if the download fails. */
+function rest(on) { for (const e of [$('moves-box'), $('poses-box'), $('export'), document.querySelector('.panel.right'), document.querySelector('.timeline')]) e.inert = on; }
+rest(true); tab('pose'); tools(); icon(); marks();
 let saved = null; try { saved = JSON.parse(localStorage.getItem(STORE)); } catch { /* start fresh */ }
 await attempt(async () => { const asked = new URLSearchParams(location.search).get('model'); if (URLS[asked]) return builtIn(asked); if (saved && URLS[saved.model]) try { return await builtIn(saved.model, { build: saved.build, clips: saved.clips.map(readClip) }); } catch (e) { console.warn(e); } return builtIn('man'); });
 tools(); requestAnimationFrame(frame);
